@@ -1,5 +1,7 @@
 # 快速开始
 
+> **语言：** [English](ENG-01-Getting-Started) | 简体中文
+
 本指南介绍如何构建并运行 FluentUI。
 
 ## 环境要求
@@ -65,4 +67,4 @@ cmake -DBUILD_PYTHON_BINDINGS=ON -DCMAKE_PREFIX_PATH=C:/Qt/6.8.1/msvc2022_64 -G"
 cmake --build . --config Release --target FluentUI
 ```
 
-模块产出：`build/bindings/PySide6/Release/FluentUI.pyd`；测试：`python bindings/PySide6/test_bindings.py`。详见 [Python 绑定](Python-Bindings-zh-CN)。
+模块产出：`build/bindings/PySide6/Release/FluentUI.pyd`；测试：`python bindings/PySide6/test_bindings.py`。详见 [CHN-06 Python 绑定](CHN-06-Python绑定)。

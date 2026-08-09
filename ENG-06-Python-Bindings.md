@@ -1,5 +1,7 @@
 # Python bindings
 
+> **Languages:** English | [简体中文](CHN-06-Python绑定)
+
 FluentUI can be built as a **PySide6** module (via Shiboken6), letting you use the controls from Python.
 
 ## Requirements

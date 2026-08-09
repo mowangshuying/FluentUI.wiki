@@ -1,5 +1,7 @@
 # 主题与 QSS
 
+> **语言：** [English](ENG-05-Theming) | 简体中文
+
 FluentUI 内置**三套主题**：`light`、`dark`、`atomOneDark`。每个控件在 `stylesheet/<theme>/FluXxx.qss` 有独立的 QSS 文件，Gallery 另有页面级 QSS（`FluXxxPage.qss`）。每主题 195 份，共 585 份。
 
 ## 主题如何应用

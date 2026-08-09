@@ -1,5 +1,7 @@
 # Python 绑定
 
+> **语言：** [English](ENG-06-Python-Bindings) | 简体中文
+
 FluentUI 可构建为 **PySide6** 模块（通过 Shiboken6），让你在 Python 中使用这些控件。
 
 ## 环境要求

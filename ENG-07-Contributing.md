@@ -1,5 +1,7 @@
 # Contributing
 
+> **Languages:** English | [简体中文](CHN-07-参与贡献)
+
 ## Code style
 
 - `.clang-format` is based on the Google style.
@@ -38,7 +40,7 @@ docs(gallery): add code samples for the ProgressBar and InfoBadge example boxes
 
 ## WinUI3 alignment
 
-When (re)implementing a control, prefer matching the official `microsoft-ui-xaml` spec (dimensions, corner radius, theme colors, animation durations). See [Theming](Theming) for the reference values.
+When (re)implementing a control, prefer matching the official `microsoft-ui-xaml` spec (dimensions, corner radius, theme colors, animation durations). See [ENG-05 Theming](ENG-05-Theming) for the reference values.
 
 ## Testing
 

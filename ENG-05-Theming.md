@@ -1,5 +1,7 @@
 # Theming and QSS
 
+> **Languages:** English | [简体中文](CHN-05-主题与QSS)
+
 FluentUI ships **three themes**: `light`, `dark`, and `atomOneDark`. Every control has its own QSS file in `stylesheet/<theme>/FluXxx.qss`, plus page-level QSS for the Gallery (`FluXxxPage.qss`). 195 files per theme → 585 total.
 
 ## How themes are applied

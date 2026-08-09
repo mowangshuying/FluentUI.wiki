@@ -1,5 +1,7 @@
 # 项目结构
 
+> **语言：** [English](ENG-02-Project-Structure) | 简体中文
+
 ```
 FluentUI/
 ├── controls/      # 187 个 Fluent 控件 — 静态库 `FluentUI::Controls`

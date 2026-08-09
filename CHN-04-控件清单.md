@@ -1,5 +1,7 @@
 # 控件清单
 
+> **语言：** [English](ENG-04-Controls) | 简体中文
+
 FluentUI 提供 **187 个控件**（静态库 `FluentUI::Controls`），全部以 `Flu` 前缀命名，通常成对呈现 `.h`/`.cpp`。以下按功能分组。
 
 ## 基础 / 按钮（16）

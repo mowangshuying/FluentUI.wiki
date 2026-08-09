@@ -1,5 +1,7 @@
 # Getting started
 
+> **Languages:** English | [简体中文](CHN-01-快速开始)
+
 ## Requirements
 
 - Qt **6.9.0** (MSVC 2022 64-bit) installed at `C:/Qt` (older versions 5.15.2 / 6.5.1 / 6.8.1 also present locally)
@@ -63,4 +65,4 @@ cmake -DBUILD_PYTHON_BINDINGS=ON -DCMAKE_PREFIX_PATH=C:/Qt/6.8.1/msvc2022_64 -G"
 cmake --build . --config Release --target FluentUI
 ```
 
-The module is produced at `build/bindings/PySide6/Release/FluentUI.pyd`; tested with `python bindings/PySide6/test_bindings.py`. See [Python bindings](Python-Bindings).
+The module is produced at `build/bindings/PySide6/Release/FluentUI.pyd`; tested with `python bindings/PySide6/test_bindings.py`. See [ENG-06 Python bindings](ENG-06-Python-Bindings).

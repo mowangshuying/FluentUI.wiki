@@ -1,5 +1,7 @@
 # 参与贡献
 
+> **语言：** [English](ENG-07-Contributing) | 简体中文
+
 ## 代码风格
 
 - `.clang-format` 基于 Google 风格。
@@ -38,7 +40,7 @@ docs(gallery): add code samples for the ProgressBar and InfoBadge example boxes
 
 ## 与 WinUI 3 对齐
 
-（重新）实现控件时，优先匹配官方 `microsoft-ui-xaml` 规范（尺寸、圆角、主题色、动画时长）。参考值见 [主题](Theming-zh-CN)。
+（重新）实现控件时，优先匹配官方 `microsoft-ui-xaml` 规范（尺寸、圆角、主题色、动画时长）。参考值见 [CHN-05 主题与 QSS](CHN-05-主题与QSS)。
 
 ## 测试
 

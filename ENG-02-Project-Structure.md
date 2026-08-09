@@ -1,5 +1,7 @@
 # Project structure
 
+> **Languages:** English | [简体中文](CHN-02-项目结构)
+
 ```
 FluentUI/
 ├── controls/      # 187 Fluent controls — static library `FluentUI::Controls`

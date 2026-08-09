@@ -1,5 +1,7 @@
 # Architecture
 
+> **Languages:** English | [简体中文](CHN-03-架构设计)
+
 ## Class hierarchy
 
 - **`FluWidget`** is the base class for most controls (eventually derives from `QWidget`).

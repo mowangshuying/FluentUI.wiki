@@ -1,5 +1,7 @@
 # Controls catalog
 
+> **Languages:** English | [简体中文](CHN-04-控件清单)
+
 FluentUI ships **187 controls** in `controls/` (static library `FluentUI::Controls`). All are named with the `Flu` prefix and mostly pair a `.h`/`.cpp`. Below they are grouped by function.
 
 ## Basic / Buttons (16)

@@ -1,5 +1,7 @@
 # 架构与关键模式
 
+> **语言：** [English](ENG-03-Architecture) | 简体中文
+
 ## 类层次
 
 - **`FluWidget`** 是多数控件的基础类（最终派生自 `QWidget`）。
