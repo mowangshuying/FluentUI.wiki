@@ -10,7 +10,13 @@ FluentUI 提供 **187 个控件**（静态库 `FluentUI::Controls`），全部�
 
 Fluent 风格的主/次按钮集合，支持 normal/hover/pressed 状态与主题 QSS 切换。`FluToggleButton` 是可切换状态的按钮，通过 `[toggled=true]` 属性选择器 + `style()->polish()` 实现。
 
-**详解：** [FluPushButton](FluPushButton-zh-CN) · [FluIconButton](FluIconButton-zh-CN) · [FluToggleButton](FluToggleButton-zh-CN) · [FluDropDownButton](FluDropDownButton-zh-CN) · [FluSplitButton](FluSplitButton-zh-CN) · [FluRepeatButton](FluRepeatButton-zh-CN)
+**详解：**
+- [FluPushButton](FluPushButton-zh-CN)
+- [FluIconButton](FluIconButton-zh-CN)
+- [FluToggleButton](FluToggleButton-zh-CN)
+- [FluDropDownButton](FluDropDownButton-zh-CN)
+- [FluSplitButton](FluSplitButton-zh-CN)
+- [FluRepeatButton](FluRepeatButton-zh-CN)
 
 ## 开关与选择（9）
 
@@ -18,7 +24,12 @@ Fluent 风格的主/次按钮集合，支持 normal/hover/pressed 状态与主�
 
 带圆角 Fluent 风格的选择控件；`FluComboBoxEx` 增加展开动画与图标项。
 
-**详解：** [FluCheckBox](FluCheckBox-zh-CN) · [FluRadioButton](FluRadioButton-zh-CN) · [FluToggleSwitch](FluToggleSwitch-zh-CN) · [FluComboBoxEx](FluComboBoxEx-zh-CN) · [FluRatingControl](FluRatingControl-zh-CN)
+**详解：**
+- [FluCheckBox](FluCheckBox-zh-CN)
+- [FluRadioButton](FluRadioButton-zh-CN)
+- [FluToggleSwitch](FluToggleSwitch-zh-CN)
+- [FluComboBoxEx](FluComboBoxEx-zh-CN)
+- [FluRatingControl](FluRatingControl-zh-CN)
 
 ## 输入（28）
 
@@ -26,7 +37,11 @@ Fluent 风格的主/次按钮集合，支持 normal/hover/pressed 状态与主�
 
 文本输入框、数值选择器，以及具备日/月/年、24H/AM-PM 视图切换的日历/日期/时间选择器家族。
 
-**详解：** [FluLineEdit](FluLineEdit-zh-CN) · [FluPasswordBox](FluPasswordBox-zh-CN) · [FluAutoSuggestBox](FluAutoSuggestBox-zh-CN) · [FluSlider](FluSlider-zh-CN)
+**详解：**
+- [FluLineEdit](FluLineEdit-zh-CN)
+- [FluPasswordBox](FluPasswordBox-zh-CN)
+- [FluAutoSuggestBox](FluAutoSuggestBox-zh-CN)
+- [FluSlider](FluSlider-zh-CN)
 
 ## 数据与集合（29）
 
@@ -34,7 +49,11 @@ Fluent 风格的主/次按钮集合，支持 normal/hover/pressed 状态与主�
 
 视图、标签页/枢轴容器、分页、翻转/轮播、时间线以及命令栏。
 
-**详解：** [FluListView](FluListView-zh-CN) · [FluTableView](FluTableView-zh-CN) · [FluTreeView](FluTreeView-zh-CN) · [FluPagination](FluPagination-zh-CN)
+**详解：**
+- [FluListView](FluListView-zh-CN)
+- [FluTableView](FluTableView-zh-CN)
+- [FluTreeView](FluTreeView-zh-CN)
+- [FluPagination](FluPagination-zh-CN)
 
 ## 导航（22）
 
@@ -43,7 +62,9 @@ Fluent 风格的主/次按钮集合，支持 normal/hover/pressed 状态与主�
 
 横向 / 纵向 / Microsoft 风格导航栏，支持自适应折叠、搜索、"更多"与设置项。
 
-**详解：** [FluHNavigationView](FluHNavigationView-zh-CN) · [FluVNavigationView](FluVNavigationView-zh-CN)
+**详解：**
+- [FluHNavigationView](FluHNavigationView-zh-CN)
+- [FluVNavigationView](FluVNavigationView-zh-CN)
 
 ## 浮出与弹出（20）
 
@@ -51,7 +72,8 @@ Fluent 风格的主/次按钮集合，支持 normal/hover/pressed 状态与主�
 
 弹出、菜单与顶层淡入淡出的 `FluToolTip`（悬停延迟 + 167ms 淡入淡出）。
 
-**详解：** [FluToolTip](FluToolTip-zh-CN)
+**详解：**
+- [FluToolTip](FluToolTip-zh-CN)
 
 ## 覆盖与反馈（7）
 
@@ -71,7 +93,10 @@ Fluent 风格的主/次按钮集合，支持 normal/hover/pressed 状态与主�
 
 `FluProgressBar` 是自定义绘制、附带 WinUI3 对齐不确定模式动画的进度累进条。
 
-**详解：** [FluProgressBar](FluProgressBar-zh-CN) · [FluProgressRing](FluProgressRing-zh-CN) · [FluInfoBadge](FluInfoBadge-zh-CN)
+**详解：**
+- [FluProgressBar](FluProgressBar-zh-CN)
+- [FluProgressRing](FluProgressRing-zh-CN)
+- [FluInfoBadge](FluInfoBadge-zh-CN)
 
 ## 布局与容器（28）
 
