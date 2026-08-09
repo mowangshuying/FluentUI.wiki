@@ -22,3 +22,6 @@ FluentUI is a Qt 6 / C++17 Fluent Design component library that brings the Micro
 - [Theming and QSS](Theming)
 - [Python bindings](Python-Bindings)
 - [Contributing](Contributing)
+
+---
+[中文版本](Home-zh-CN)
