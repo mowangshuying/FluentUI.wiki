@@ -4,9 +4,9 @@
 
 ## 概述
 
-`FluRatingControl` 是继承自 `FluWidget` 的 5 星评分控件，内部水平排列 5 个 `FluStar` 标签。用户悬停在某颗星上时，其左侧（含自身）变为实心星、右侧变为空心星，从而实现评分选择。
+`FluRatingControl` 是继承自 `FluWidget` 的 5 星评分控件，完全使用 `QPainter` 绘制（无子控件），对标 WinUI 3 `RatingControl`，支持**半星精度（0.5 步进）**、点击选中、悬停预览、程序化设置值以及 `valueChanged` 信号。
 
-构造函数中通过 `addStar()` 预创建 5 颗星，控件固定大小为 170×45px。
+控件固定大小为 170×45px。
 
 ## 用法
 
@@ -16,31 +16,36 @@
 #include "controls/FluRatingControl.h"
 
 auto rating = new FluRatingControl(this);
-// 默认：5 颗星，固定大小 170x45
 ```
 
-### 读取当前评分
+### 设置 / 读取评分值
 
 ```cpp
-int stars = rating->getNum();   // 0..4（最后悬停星的零基索引）
-qDebug() << "评分:" << (stars + 1) << "/ 5";
+rating->setValue(3.5);         // 支持半星（0.0、0.5、1.0、…、5.0）
+double v = rating->getValue(); // 0.0 .. 5.0
 ```
 
-> 注意：`getNum()` 返回的是零基索引（0–4）。显示给用户时需加 1。
-
-### 监听悬停变化
+### 响应评分变化
 
 ```cpp
-// 当前版本无专用信号；可通过 getNum() 轮询，或子类化并重写
-// eventFilter 发射自定义信号。
+connect(rating, &FluRatingControl::valueChanged, this, [](double v) {
+    qDebug() << "评分变为" << v;
+});
 ```
 
-### 追加星行（高级）
+### 只读展示（如平均分）
 
 ```cpp
-// addStar() 会在布局中追加一行 5 颗星。
-// 评分逻辑仍只处理第一行（前 5 颗）。
-rating->addStar();
+rating->setReadOnly(true);   // 禁用悬停预览与点击编辑
+rating->setValue(4.5);
+```
+
+### 点击清空
+
+默认情况下，点击当前已选中的值会把评分清零（WinUI `IsClearEnabled` 语义）：
+
+```cpp
+rating->setClearEnabled(true);   // 默认开启；点击当前值即可清空
 ```
 
 ## API
@@ -49,47 +54,52 @@ rating->addStar();
 
 | 方法 | 说明 |
 |------|------|
-| `FluRatingControl(QWidget* parent = nullptr)` | 构造带 5 颗预创建星的评分控件，固定大小 170×45。 |
+| `FluRatingControl(QWidget* parent = nullptr)` | 构造评分控件（170×45、5 颗星、已启用鼠标跟踪）。 |
 
 ### 公开方法
 
 | 方法 | 说明 |
 |------|------|
-| `addStar()` | 向内部布局追加一行 5 个 `FluStar` 实例。构造函数中自动调用一次。重复调用会新增行。 |
-| `getNum()` | 返回最后悬停星的零基索引（0–4）。初始值为 0。 |
-| `eventFilter(QObject*, QEvent*)` | 处理各星的 `HoverEnter` 事件，根据悬停位置填充/清空星。 |
+| `double getValue() const` | 返回当前评分（0.0–5.0，按 0.5 步进对齐）。 |
+| `void setValue(double value)` | 设置评分。限制在 `[0, MaxRating]` 内并按 0.5 对齐；变化时发射 `valueChanged`。 |
+| `bool isReadOnly() const` | 返回是否禁用悬停/点击编辑。 |
+| `void setReadOnly(bool readOnly)` | 启用/禁用编辑。 |
+| `bool isClearEnabled() const` | 返回点击当前值是否清空。 |
+| `void setClearEnabled(bool clearEnabled)` | 启用/禁用点击清空。 |
 
-### 公开槽
+### Qt 属性
 
-| 槽 | 说明 |
-|---|------|
-| `onThemeChanged()` | 按当前主题重新加载 `FluRatingControl.qss`。 |
+| 属性 | 类型 | 访问 | 通知 |
+|------|------|------|------|
+| `value` | `double` | `getValue()` / `setValue(double)` | `valueChanged(double)` |
 
-### 内部状态
+### 信号
 
-| 成员 | 类型 | 说明 |
-|------|------|------|
-| `m_num` | `int` | 零基评分索引，每次 `HoverEnter` 时更新。 |
-| `m_stars` | `std::vector<FluStar*>` | 所有 `FluStar` 实例（每次 `addStar()` 调用添加 5 个）。 |
+| 信号 | 说明 |
+|------|------|
+| `valueChanged(double value)` | 评分变化时发射（包括清零为 `0`）。 |
 
-### 依赖
+### 重写的保护方法
 
-`FluStar` 是 `QLabel` 的子类，根据主题在空心星和实心星图标之间切换。它不设计为在 `FluRatingControl` 之外直接使用。
+| 方法 | 说明 |
+|------|------|
+| `paintEvent(QPaintEvent*)` | 用 `QPainter` 绘制 5 颗星，通过裁剪实现半星填充。 |
+| `mousePressEvent(QMouseEvent*)` | 根据指针位置设置评分（或根据设置清空）。 |
+| `mouseMoveEvent(QMouseEvent*)` | 更新悬停预览。 |
+| `leaveEvent(QEvent*)` | 清除悬停预览。 |
 
 ## 样式 / QSS
 
-`FluRatingControl.qss` 非常精简——星的图标本身是由 `FluStar::onThemeChanged()` 渲染的主题色 Pixmap/Icon。
+`FluRatingControl` 使用 `FluRatingControl.qss` 控制背景与禁用透明度，星的绘制由控件自身按主题取色完成：
 
-| 选择器 | 视觉效果 |
-|--------|----------|
-| `FluRatingControl` | `background-color: transparent; border: 1px solid transparent;` |
-| `FluRatingControl:disabled` | `opacity: 0.4;` |
-
-`FluStar` 通过内部的 `setEmptyStar()` / `setSolidStar()` 渲染空心或实心的主题色星形图标。
+| 角色 | AtomOneDark | Dark | Light |
+|------|-------------|------|-------|
+| 强调色（已选星） | rgb(82,139,255) | rgb(118,185,237) | rgb(0,90,158) |
+| 空星描边 | rgb(120,124,130) | rgb(150,150,154) | rgb(169,169,174) |
 
 ## 注意事项
 
-- **仅悬停交互。** 当前实现仅在 `HoverEnter` 事件时更新 `m_num`，**不会发射信号**。不支持点击、键盘输入和持久选中。要构建生产级评分控件，需要子类化并添加 `valueChanged(int)` 信号及点击/键盘处理。
-- `getNum()` 没有对应的 setter——无法通过程序预设评分。如需预设，子类化并添加 `setNum(int)` 方法，对各 `FluStar` 分别调用 `setSolidStar`/`setEmptyStar`。
-- 控件固定 170×45 大小。如需更大变体，需增大 `FluStar` 图标尺寸并调整布局间距。
-- 通过 `addStar()` 追加星行不会改变活动评分行；`eventFilter` 只处理前 5 颗星（索引 0–4）。
+- **半星** 既支持程序化赋值，也支持悬停/点击输入（指针落在星的左半或右半）。
+- 当 `IsClearEnabled` 开启（默认）时，**点击当前已选中的值**会将评分清零为 `0`。
+- 星形为标准五角星 `QPainterPath`；对小数部分使用裁剪绘制实心区域。
+- 控件固定 170×45。如需其他布局，可调整 `m_maxRating`、`starValueAt()`/`paintEvent()` 中的星大小与间距。

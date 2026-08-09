@@ -4,9 +4,9 @@
 
 ## Overview
 
-`FluRatingControl` is a 5-star rating control derived from `FluWidget`. It arranges five `FluStar` labels horizontally. The user hovers over a star to select a rating (1–5); stars to the left of the cursor fill in, stars to the right become empty.
+`FluRatingControl` is a 5-star rating control derived from `FluWidget`. It is drawn entirely with `QPainter` (no child widgets), aims to match the WinUI 3 `RatingControl`, and supports **half-star precision (0.5 steps)**, click-to-select, hover preview, programmatic value setting, and a `valueChanged` signal.
 
-The constructor pre-creates the 5 stars via `addStar()` and the control has a fixed size of 170×45px.
+The control has a fixed size of 170×45 px.
 
 ## Usage
 
@@ -16,31 +16,36 @@ The constructor pre-creates the 5 stars via `addStar()` and the control has a fi
 #include "controls/FluRatingControl.h"
 
 auto rating = new FluRatingControl(this);
-// Default: 5 stars, fixed size 170x45
 ```
 
-### Reading the current rating
+### Setting / reading the value
 
 ```cpp
-int stars = rating->getNum();   // 0..4 (zero-based index of hovered star)
-qDebug() << "Rating:" << (stars + 1) << "out of 5";
+rating->setValue(3.5);        // supports half stars (0.0, 0.5, 1.0, ... , 5.0)
+double v = rating->getValue(); // 0.0 .. 5.0
 ```
 
-> Note: `getNum()` returns the zero-based index of the last hovered star. Add `1` to display "N out of 5" to users.
-
-### Monitoring hover changes
+### Reacting to changes
 
 ```cpp
-// There is no dedicated signal; poll via getNum() or subclass and
-// override eventFilter to emit a custom signal on HoverEnter.
+connect(rating, &FluRatingControl::valueChanged, this, [](double v) {
+    qDebug() << "Rating changed to" << v;
+});
 ```
 
-### Adding extra star rows (advanced)
+### Read-only display (e.g. average rating)
 
 ```cpp
-// addStar() appends 5 more Fluent stars to the layout.
-// The rating logic still treats the first 5 as the active row.
-rating->addStar();   // adds another star row (advanced use)
+rating->setReadOnly(true);   // disables hover preview and click editing
+rating->setValue(4.5);
+```
+
+### Clearing on click
+
+By default, clicking the currently-selected value clears the rating back to `0` (WinUI `IsClearEnabled` semantics):
+
+```cpp
+rating->setClearEnabled(true);   // default; click current value to clear
 ```
 
 ## API
@@ -49,47 +54,52 @@ rating->addStar();   // adds another star row (advanced use)
 
 | Method | Description |
 |--------|-------------|
-| `FluRatingControl(QWidget* parent = nullptr)` | Constructs the control with 5 pre-created stars and fixed size 170×45. |
+| `FluRatingControl(QWidget* parent = nullptr)` | Constructs the control (170×45, 5 stars, mouse tracking enabled). |
 
 ### Public methods
 
 | Method | Description |
 |--------|-------------|
-| `addStar()` | Appends one row of 5 `FluStar` instances to the internal layout. Called automatically by the constructor. Calling it again adds more rows. |
-| `getNum()` | Returns the zero-based index (0–4) of the last hovered star. Before any hover, the initial value is 0. |
-| `eventFilter(QObject*, QEvent*)` | Handles `HoverEnter` on each star to fill/empty stars based on the hovered position. |
+| `double getValue() const` | Returns the current rating (0.0–5.0, snapped to 0.5 steps). |
+| `void setValue(double value)` | Sets the rating. Clamped to `[0, MaxRating]` and snapped to 0.5; emits `valueChanged` when changed. |
+| `bool isReadOnly() const` | Returns whether hover/click editing is disabled. |
+| `void setReadOnly(bool readOnly)` | Enables/disables editing. |
+| `bool isClearEnabled() const` | Returns whether clicking the current value clears it. |
+| `void setClearEnabled(bool clearEnabled)` | Enables/disables clear-on-click. |
 
-### Public slots
+### Qt property
 
-| Slot | Description |
-|------|-------------|
-| `onThemeChanged()` | Reloads `FluRatingControl.qss` for the current theme. |
+| Property | Type | Access | Notification |
+|----------|------|--------|--------------|
+| `value` | `double` | `getValue()` / `setValue(double)` | `valueChanged(double)` |
 
-### Internal state
+### Signals
 
-| Member | Type | Description |
-|--------|------|-------------|
-| `m_num` | `int` | Zero-based rating index; updated on each `HoverEnter` event on any star. |
-| `m_stars` | `std::vector<FluStar*>` | All `FluStar` instances (5 per `addStar()` call). |
+| Signal | Description |
+|--------|-------------|
+| `valueChanged(double value)` | Emitted when the rating changes (including clearing to `0`). |
 
-### Dependencies
+### Protected overrides
 
-`FluStar` is a `QLabel` subclass that switches between an empty-star and solid-star icon based on theme. It is not intended for direct use outside `FluRatingControl`.
+| Method | Description |
+|--------|-------------|
+| `paintEvent(QPaintEvent*)` | Draws the 5 stars with `QPainter`, using clipping for half-filled stars. |
+| `mousePressEvent(QMouseEvent*)` | Sets the rating from the pointer position (or clears if cleared enabled). |
+| `mouseMoveEvent(QMouseEvent*)` | Updates hover preview. |
+| `leaveEvent(QEvent*)` | Clears hover preview. |
 
 ## Styling / QSS
 
-`FluRatingControl.qss` is minimal — the star icons themselves are theme-colored Pixmaps/Icons painted by `FluStar::onThemeChanged()`.
+`FluRatingControl` uses `FluRatingControl.qss` for the background/disabled opacity and paints the stars itself with theme-aware colors:
 
-| Selector | Visual effect |
-|----------|---------------|
-| `FluRatingControl` | `background-color: transparent; border: 1px solid transparent;` |
-| `FluRatingControl:disabled` | `opacity: 0.4;` |
-
-`FluStar` renders either a filled or outlined star icon (theme-colored) via `setEmptyStar()` / `setSolidStar()`.
+| Role | AtomOneDark | Dark | Light |
+|------|-------------|------|-------|
+| Accent (selected star) | rgb(82,139,255) | rgb(118,185,237) | rgb(0,90,158) |
+| Empty star outline | rgb(120,124,130) | rgb(150,150,154) | rgb(169,169,174) |
 
 ## Notes
 
-- **Hover-only interaction.** The current implementation updates `m_num` on `HoverEnter` but does not emit a signal. Clicks, key input, and persistent selection are not implemented. To build a production rating widget, subclass and add a `valueChanged(int)` signal and click/keyboard handlers.
-- `getNum()` has no setter — the rating cannot be programmatically preset. For a preset rating, subclass and add a `setNum(int)` method that calls `setSolidStar`/`setEmptyStar` on each `FluStar`.
-- The control is fixed at 170×45. If you need a larger variant, increase the `FluStar` icon size and adjust the layout spacing.
-- Adding additional star rows with `addStar()` does not change the active rating row; `eventFilter` only iterates the first 5 stars (indices 0–4).
+- **Half stars** are supported for both programmatic values and hover/click input (the pointer hits the left or right half of a star).
+- **Clicking** the currently selected value clears it to `0` when `IsClearEnabled` is on (default).
+- The star shape is a standard 5-point star `QPainterPath`; the solid portion is clipped to the current fraction for fractional values.
+- The control is fixed at 170×45. Adjust `m_maxRating`, the star size and spacing in `starValueAt()`/`paintEvent()` for other layouts.
