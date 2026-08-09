@@ -10,11 +10,15 @@ FluentUI ships **187 controls** in `controls/` (static library `FluentUI::Contro
 
 A Fluent-style primary/subtle button set supporting normal/hover/pressed states and per-theme QSS. `FluToggleButton` is a switchable button using the `[toggled=true]` property selector + `style()->polish()`.
 
+**Deep dives:** [FluPushButton](FluPushButton) · [FluIconButton](FluIconButton) · [FluToggleButton](FluToggleButton) · [FluDropDownButton](FluDropDownButton) · [FluSplitButton](FluSplitButton) · [FluRepeatButton](FluRepeatButton)
+
 ## Toggles & Selection (9)
 
 `FluCheckBox`, `FluRadioButton`, `FluToggleSwitch`, `FluSegmented`, `FluSegmentedItem`, `FluComboBoxEx`, `FluHRadioGroupBox`, `FluVRadioGroupBox`, `FluRatingControl`
 
 Selection controls with rounded Fluent styling; `FluComboBoxEx` adds an expand animation and icon items.
+
+**Deep dives:** [FluCheckBox](FluCheckBox) · [FluRadioButton](FluRadioButton) · [FluToggleSwitch](FluToggleSwitch) · [FluComboBoxEx](FluComboBoxEx) · [FluRatingControl](FluRatingControl)
 
 ## Input (28)
 
@@ -22,11 +26,15 @@ Selection controls with rounded Fluent styling; `FluComboBoxEx` adds an expand a
 
 Text fields, numeric pickers, and the calendar/date/time picker family with day/month/year and 24H/AM-PM view switching.
 
+**Deep dives:** [FluLineEdit](FluLineEdit) · [FluPasswordBox](FluPasswordBox) · [FluAutoSuggestBox](FluAutoSuggestBox) · [FluSlider](FluSlider)
+
 ## Data & Collection (29)
 
 `FluListView`, `FluListViewItem`, `FluListViewItemDelegate`, `FluTableView`, `FluTableItemDelegate`, `FluTreeView`, `FluTreeViewItemDelegate`, `FluTabView`, `FluTabWidget`, `FluTabBar`, `FluTabBarItem`, `FluTabBarContent`, `FluPivot`, `FluPivotTitleBar`, `FluPivotTitleBarItem`, `FluPagination`, `FluPaginationItem`, `FluHFlipView`, `FluVFlipView`, `FluLoopView`, `FluTimeLine`, `FluTimeLineItem`, `FluTimeLineIcon`, `FluCommandBar`, `FluCommandBarItem`, `FluCommandBarIconItem`, `FluCommandBarIconTextItem`, `FluCommandBarSplitItem`, `FluCommandBarItemType`
 
 Views, tab/pivot containers, pagination, flip/loop carousels, timelines, and command bars.
+
+**Deep dives:** [FluListView](FluListView) · [FluTableView](FluTableView) · [FluTreeView](FluTreeView) · [FluPagination](FluPagination)
 
 ## Navigation (22)
 
@@ -35,11 +43,15 @@ Views, tab/pivot containers, pagination, flip/loop carousels, timelines, and com
 
 Horizontal / vertical / Microsoft-Style navigation bars with adaptive collapsing, search, "more" and settings items.
 
+**Deep dives:** [FluHNavigationView](FluHNavigationView) · [FluVNavigationView](FluVNavigationView)
+
 ## Flyout & Popup (20)
 
 `FluVFlyout`, `FluMenu`, `FluRoundMenu`, `FluPMenu`, `FluRoundMenuView`, `FluToolTip`, `FluConfirmFlyout`, `FluColorFlyout`, `FluCompleterMenu`, `FluSystemTrayMenu`, `FluSystemTrayIcon`, `FluAction`, `FluMenuItemDelegate`, `FluShortcutMenuItemDelegate`, `FluIndicatorMenuItemDeleage`, `FluIndicatorRoundMenu`, `FluSubMenuItemWidget`, `FluMenuAniMgr`, `FluPMenuStyle`, `FluPMenuBarStyle`
 
 Popups, menus and the top-level fading `FluToolTip` (hover delay + 167ms fade).
+
+**Deep dives:** [FluToolTip](FluToolTip)
 
 ## Overlay & Feedback (7)
 
@@ -58,6 +70,8 @@ Image/gif display, code/terminal editing, color pickers and the code sample expa
 `FluDotInfoBadge`, `FluInfoBadge`, `FluProgressBar`, `FluProgressRing`, `FluRatingControl`
 
 `FluProgressBar` is custom-painted accumulator with WinUI3-aligned indeterminate animation.
+
+**Deep dives:** [FluProgressBar](FluProgressBar) · [FluProgressRing](FluProgressRing) · [FluInfoBadge](FluInfoBadge)
 
 ## Layout & Container (28)
 
