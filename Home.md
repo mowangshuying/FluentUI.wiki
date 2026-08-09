@@ -25,5 +25,46 @@ FluentUI is a Qt 6 / C++17 Fluent Design component library that brings the Micro
 - [ENG-06 Python bindings](ENG-06-Python-Bindings)
 - [ENG-07 Contributing](ENG-07-Contributing)
 
+## Control deep-dives
+
+Usage examples and API reference for the most frequently used controls (each page has a 简体中文 counterpart):
+
+**Buttons**
+- [FluPushButton](FluPushButton) — standard button
+- [FluIconButton](FluIconButton) — icon button
+- [FluToggleButton](FluToggleButton) — toggle/checked button
+- [FluDropDownButton](FluDropDownButton) — button with a drop-down menu
+- [FluSplitButton](FluSplitButton) — split button
+- [FluRepeatButton](FluRepeatButton) — repeat/counter button
+
+**Input**
+- [FluLineEdit](FluLineEdit) — single-line text input
+- [FluPasswordBox](FluPasswordBox) — password input with reveal
+- [FluAutoSuggestBox](FluAutoSuggestBox) — text input with suggestions
+- [FluSlider](FluSlider) — WinUI3-style slider
+- [FluRatingControl](FluRatingControl) — star rating
+
+**Selection**
+- [FluCheckBox](FluCheckBox) — check box
+- [FluRadioButton](FluRadioButton) — radio button
+- [FluToggleSwitch](FluToggleSwitch) — on/off switch
+- [FluComboBoxEx](FluComboBoxEx) — drop-down list
+
+**Data**
+- [FluListView](FluListView) — list view
+- [FluTableView](FluTableView) — table view
+- [FluTreeView](FluTreeView) — tree view
+- [FluPagination](FluPagination) — pagination control
+
+**Navigation**
+- [FluHNavigationView](FluHNavigationView) — top navigation bar
+- [FluVNavigationView](FluVNavigationView) — side navigation panel
+
+**Overlay & feedback**
+- [FluToolTip](FluToolTip) — hover tooltip with 8 placements
+- [FluProgressBar](FluProgressBar) — WinUI3 progress bar
+- [FluProgressRing](FluProgressRing) — circular progress
+- [FluInfoBadge](FluInfoBadge) — numeric badge
+
 ---
 [简体中文](Home.zh-CN)
