@@ -11,12 +11,12 @@
 
 Key characteristics:
 - Default size: **60 x 60 px** (set in constructor via `setFixedSize`).
-- Track stroke width: **6 px**, round cap and join style.
-- **Determinate mode:** draws an arc proportional to `curValue` within the `[minValue, maxValue]` range.
-- **Indeterminate mode:** (`setWorking(true)`) draws a spinning arc (25% of the circle) that rotates continuously via a 3 ms timer.
+- **Adaptive pen width:** the stroke scales with the ring size via `qBound(3.0, minWH * 0.1, 6.0)`, so small rings (25px/30px) stay coordinated and large rings don't look thin.
+- **Determinate mode:** draws an arc proportional to `curValue` within the `[minValue, maxValue]` range. Updates transition smoothly over **200 ms (OutCubic)** via `QPropertyAnimation` — no instant jumps.
+- **Indeterminate mode:** (`setWorking(true)`) draws a single ~90° (25%) arc segment that rotates **clockwise continuously** via an infinite-loop `QPropertyAnimation` (**1200 ms, Linear**, 0→360 with wrap-around) — no jumps and no manual timer.
 - Optional percentage text in the center (`setShowText(true)`).
-- Track visibility toggle: transparent (default) or visible gray ring.
-- Theme-aware colors: different accent colors for Light / Dark / AtomOneDark themes.
+- Track visibility toggle: transparent (default) or visible gray ring (`setTransparentTrack`).
+- Theme-aware colors via QSS: a `FluProgressRing.qss` exists for Light / Dark / AtomOneDark themes, injecting colors through the `qproperty-progressColor` / `qproperty-trackColor` / `qproperty-textColor` properties.
 
 ## Usage
 
@@ -37,7 +37,7 @@ auto progressRing = new FluProgressRing(parentWidget);
 progressRing->move(50, 50);
 progressRing->setShowText(true);
 
-// Drive progress with a timer or signal
+// Drive progress with a timer or signal; values transition smoothly.
 QTimer* timer = new QTimer(parentWidget);
 timer->setInterval(100);
 timer->start();
@@ -79,6 +79,18 @@ progressRing->setMinMaxValue(0, 200);
 progressRing->setCurValue(150);  // 75% progress
 ```
 
+### Overriding colors in code
+
+```cpp
+auto progressRing = new FluProgressRing(parentWidget);
+progressRing->setWorking(true);
+
+// Override the theme-provided colors programmatically.
+progressRing->setProgressColor(QColor(255, 0, 0));
+progressRing->setTrackColor(QColor(200, 200, 200));
+progressRing->setTextColor(QColor(0, 0, 0));
+```
+
 ## API
 
 ### Public Methods
@@ -86,7 +98,7 @@ progressRing->setCurValue(150);  // 75% progress
 | Method | Description |
 |---|---|
 | `void setMinMaxValue(int minValue, int maxValue)` | Set the value range. Default is `0..100`. |
-| `void setCurValue(int curValue)` | Set the current progress value. Triggers a repaint. |
+| `void setCurValue(int curValue)` | Set the current progress value. Animates smoothly to the new value (200 ms OutCubic). |
 | `int getCurValue()` | Get the current progress value. |
 | `void setWorking(bool isWorking)` | `true` = indeterminate spinning mode; `false` = determinate mode. |
 | `bool getWorking()` | Returns `true` if in indeterminate spinning mode. |
@@ -94,6 +106,14 @@ progressRing->setCurValue(150);  // 75% progress
 | `bool getShowText()` | Returns `true` if percentage text is shown. |
 | `void setTransparentTrack(bool isTransparentTrack)` | `true` = track ring is invisible (default); `false` = track ring is a visible gray circle. |
 | `bool getTransparentTrack()` | Returns `true` if the track is transparent. |
+| `QColor getProgressColor() const` | Get the progress (arc) color. |
+| `void setProgressColor(const QColor& color)` | Set the progress (arc) color. Overrides the theme-provided value. |
+| `QColor getTrackColor() const` | Get the track ring color. |
+| `void setTrackColor(const QColor& color)` | Set the track ring color. |
+| `QColor getTextColor() const` | Get the percentage text color. |
+| `void setTextColor(const QColor& color)` | Set the percentage text color. |
+
+The three color pairs (`getProgressColor`/`setProgressColor`, `getTrackColor`/`setTrackColor`, `getTextColor`/`setTextColor`) are exposed as internal `Q_PROPERTY` entries (`progressColor`, `trackColor`, `textColor`), so they can be set either from QSS via `qproperty-*` or from code.
 
 ### Inherited from `FluWidget`
 
@@ -103,23 +123,35 @@ All standard `FluWidget` / `QWidget` methods are available:
 
 ## Styling / QSS
 
-`FluProgressRing` uses fully custom `paintEvent` rendering. There is no separate `FluProgressRing.qss` file. All colors are set programmatically based on the current theme:
+`FluProgressRing` renders with custom `paintEvent`, but colors are no longer hard-coded. The control loads a theme-specific **`FluProgressRing.qss`** on construction and reloads it on `onThemeChanged()` when the theme switches. The QSS injects colors through Qt `qproperty-*` selectors, which are read by `paintEvent`:
 
-**Theme colors (painted directly):**
+```css
+/* stylesheet/light/FluProgressRing.qss */
+FluProgressRing {
+    qproperty-progressColor: rgb(0, 90, 158);
+    qproperty-trackColor: rgb(229, 229, 229);
+    qproperty-textColor: rgb(26, 26, 26);
+}
+```
 
-| Theme | Track (non-transparent) | Arc fill | Text color |
+**Theme colors (injected via QSS):**
+
+| Theme | progressColor | trackColor | textColor |
 |---|---|---|---|
-| Light | `rgb(211,211,211)` | `rgb(0,90,158)` | `black` |
-| Dark | `rgb(154,154,154)` | `rgb(118,185,237)` | `white` |
-| AtomOneDark | `rgb(154,154,154)` | `rgb(82,139,255)` | `white` |
+| Light | `rgb(0, 90, 158)` | `rgb(229, 229, 229)` | `rgb(26, 26, 26)` |
+| Dark | `rgb(118, 185, 237)` | `rgb(60, 60, 60)` | `rgb(255, 255, 255)` |
+| AtomOneDark | `rgb(82, 139, 255)` | `rgb(60, 60, 60)` | `rgb(255, 255, 255)` |
 
-To customize colors or stroke width, subclass `FluProgressRing` and override `paintEvent`.
+To customize colors, either:
+- Override the QSS file (or call `FluStyleSheetUtils::setQssByFileName()` with a custom path), or
+- Call the `setProgressColor()` / `setTrackColor()` / `setTextColor()` methods in code — these override the QSS-injected values.
 
 ## Notes
 
 1. **Size flexibility** -- The default size is 60x60 px, but you can call `setFixedSize()` to any size. The ring auto-scales based on `min(width, height)`.
-2. **Indeterminate animation** -- When `setWorking(true)` is called, a `QTimer` with 3 ms interval continuously rotates the starting angle of the arc. The arc covers 25% of the circle.
-3. **Percentage text** -- Only shown in determinate mode (`getWorking() == false`) and only when `getShowText() == true`. The text format is `"{value}%"` computed as `curValue * 100 / (maxValue - minValue)`.
-4. **Timer ownership** -- The working animation timer is created with the *parent* of the ring (not the ring itself). Ensure the parent outlives the ring or stop the timer before destruction.
-5. **Related control** -- The Gallery also demonstrates `FluBusyProgressRing`, which is a separate control for a multi-dot spinning busy indicator (see `ProgressRingPageCode3.md`).
-6. **No signals** -- `FluProgressRing` does not emit progress-related signals. Use polling (`getCurValue()`) or drive updates from your own timer/signal.
+2. **Indeterminate animation** -- When `setWorking(true)` is called, a single ~90° arc segment rotates continuously around the circle. The rotation is driven by an infinite-loop `QPropertyAnimation` (**1200 ms, Linear**). The angle range is `0..360` and wraps 360 back to 0 (the same visual angle), so there is **no jump** and **no manual timer** — the previous 3 ms `QTimer` approach has been removed. The arc rotates **clockwise**.
+3. **Determinate transition** -- `setCurValue()` animates from the current value to the target over **200 ms** with an `OutCubic` easing curve, so progress bars glide smoothly instead of jumping. While `setWorking(true)` is active, `setCurValue()` does not animate.
+4. **Adaptive pen width** -- The stroke width is `qBound(3.0, minWH * 0.1, 6.0)`. Small rings (e.g. 25px/30px) get a thinner, coordinated pen instead of a fixed 6 px.
+5. **Percentage text** -- Only shown in determinate mode (`getWorking() == false`) and only when `getShowText() == true`. The text format is `"{value}%"` computed as `curValue * 100 / (maxValue - minValue)`.
+6. **Related control** -- The Gallery also demonstrates `FluBusyProgressRing`, a separate control for a multi-dot spinning busy indicator (see `ProgressRingPageCode3.md`).
+7. **No signals** -- `FluProgressRing` does not emit progress-related signals. Use polling (`getCurValue()`) or drive updates from your own timer/signal.

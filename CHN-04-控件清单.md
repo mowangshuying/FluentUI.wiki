@@ -77,9 +77,12 @@ Fluent 风格的主/次按钮集合，支持 normal/hover/pressed 状态与主�
 
 ## 覆盖与反馈（7）
 
-`FluDialog`、`FluMessageBox`、`FluShortInfoBar`、`FluInfoBarMgr`、`FluTeachingTip`、`FluTeachingTipContent`、`FluBusyProgressRing`
+`FluDialog`、`FluMessageBox`、`FluInfoBar`、`FluInfoBarMgr`、`FluTeachingTip`、`FluTeachingTipContent`、`FluBusyProgressRing`
 
 对话框、消息框、信息栏、教学提示与忙碌指示器。
+
+**详解：**
+- [FluInfoBar](FluInfoBar-zh-CN)
 
 ## 媒体与图形（16）
 

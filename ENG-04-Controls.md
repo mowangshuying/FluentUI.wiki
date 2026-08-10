@@ -77,9 +77,12 @@ Popups, menus and the top-level fading `FluToolTip` (hover delay + 167ms fade).
 
 ## Overlay & Feedback (7)
 
-`FluDialog`, `FluMessageBox`, `FluShortInfoBar`, `FluInfoBarMgr`, `FluTeachingTip`, `FluTeachingTipContent`, `FluBusyProgressRing`
+`FluDialog`, `FluMessageBox`, `FluInfoBar`, `FluInfoBarMgr`, `FluTeachingTip`, `FluTeachingTipContent`, `FluBusyProgressRing`
 
 Dialogs, message boxes, info bars, teaching tips and busy indicators.
+
+**Deep dives:**
+- [FluInfoBar](FluInfoBar)
 
 ## Media & Graphics (16)
 
